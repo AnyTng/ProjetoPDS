@@ -36,8 +36,9 @@ namespace RESTful_API.Service
         {
             // Lógica da tarefa interna
             var aluguers = await _context.Aluguers
-                .Include(a=>a.ClienteIdclienteNavigation)
-                .Where(a=>a.EstadoAluguer=="Aguarda Levantamento" && a.EstadoAluguer == "Alugado")
+                .Include(a => a.ClienteIdclienteNavigation)
+                .ThenInclude(c => c.LoginIdloginNavigation)
+                .Where(a => a.EstadoAluguer == "Aguarda Levantamento" || a.EstadoAluguer == "Alugado")
                 .ToListAsync();
 
 
@@ -45,9 +46,8 @@ namespace RESTful_API.Service
             {
                 if (aluguer.DataEntregaPrevista < DateTime.Now && aluguer.EstadoAluguer == "Alugado")
                 {
-                    var cliente = await _context.Clientes
-                        .Include(c => c.LoginIdloginNavigation)
-                        .FirstOrDefaultAsync(c => c.Idcliente == aluguer.ClienteIdcliente); if (cliente != null )
+                    var cliente = aluguer.ClienteIdclienteNavigation;
+                    if (cliente != null)
                     {
                         var email = cliente.LoginIdloginNavigation.Email;
                         var assunto = "Notificação de Devolução do Veiculo";
@@ -69,9 +69,7 @@ namespace RESTful_API.Service
 
                 if (aluguer.DataLevantamento < DateTime.Now && aluguer.EstadoAluguer == "Aguarda Levantamento")
                 {
-                    var cliente = await _context.Clientes
-                        .Include(c => c.LoginIdloginNavigation)
-                        .FirstOrDefaultAsync(c => c.Idcliente == aluguer.ClienteIdcliente); 
+                    var cliente = aluguer.ClienteIdclienteNavigation;
                     
                     if (cliente != null)
                     { 
