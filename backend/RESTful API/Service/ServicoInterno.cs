@@ -130,22 +130,17 @@ namespace RESTful_API.Service
 
             var multas = await _context.Infracoes
                 .Include(a => a.AluguerIdaluguerNavigation)
+                    .ThenInclude(a => a.ClienteIdclienteNavigation)
+                        .ThenInclude(c => c.LoginIdloginNavigation)
                 .Where(a => a.EstadoInfracao != "Paga" && a.EstadoInfracao != "Contestação Aceite" && a.EstadoInfracao != "Em Falta")
                 .ToListAsync();
 
             foreach (var multa in multas)
             {
-                var alugM = await _context.Aluguers
-                    .Include(a => a.ClienteIdclienteNavigation)
-                    .Where(a => a.Idaluguer == multa.AluguerIdaluguer)/*retorna apenas 1 aluguer*/
-                    .FirstAsync();
+                var alugM = multa.AluguerIdaluguerNavigation;
+                var clieM = alugM?.ClienteIdclienteNavigation;
 
-                var clieM = await _context.Clientes
-                    .Include(c => c.LoginIdloginNavigation)
-                    .Where(c => c.Idcliente == alugM.ClienteIdcliente)
-                    .FirstAsync();
-
-                if (clieM != null)
+                if (clieM != null && clieM.LoginIdloginNavigation != null)
                 {
                     var dataLimite = multa.DataInfracao.HasValue ? multa.DataInfracao.Value.AddDays(14).ToString("dd/MM/yyyy") : "N/A";
                     var dataPag = multa.DataInfracao.HasValue ? multa.DataInfracao.Value.ToString("dd/MM/yyyy") : "N/A";
