@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RESTful_API.Models;
@@ -209,6 +210,7 @@ namespace RESTful_API.Controllers
 
         // PUT: api/Veiculos/edit
         [HttpPut("edit")]
+        [Authorize(Roles = "admin")]
         public async Task<IActionResult> PutVeiculo([FromForm] VeiculoEditDTO veiculoDTO) // Adicionado id ao parâmetro para consistência com a rota
         {
 
@@ -358,6 +360,7 @@ namespace RESTful_API.Controllers
         // POST: api/Veiculos
 
         [HttpPost]
+        [Authorize(Roles = "admin")]
         public async Task<ActionResult<Veiculo>> PostVeiculo([FromForm] VeiculoEditDTO veiculoDTO)
         {
             // Validação básica
