@@ -6,6 +6,7 @@ import ClientHeader from "../../components/clientHeader.jsx";
 import Footer from "../../components/footer.jsx";
 import InputFieldLong from "../../components/inputFieldLong.jsx";
 import Button from "../../components/button.jsx";
+import { validateCodigoPostal } from "../../utils/validation.js";
 
 // Define the structure of the form fields and their initial state
 const initialFormStructure = [
@@ -320,13 +321,6 @@ const ClientePerfil = () => {
             <Footer />
         </div>
     );
-};
-
-// Helper function for CP validation
-const validateCodigoPostal = (cp) => {
-    if (!cp) return false;
-    const cpDigits = cp.replace(/\D/g, '');
-    return /^\d{7}$/.test(cpDigits);
 };
 
 export default ClientePerfil;

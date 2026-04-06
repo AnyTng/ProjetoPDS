@@ -6,12 +6,7 @@ import "../css/global.css";
 import { useAuth } from "../hooks/useAuth";
 import { jwtDecode } from 'jwt-decode';
 import { API_BASE_URL } from "../utils/api";
-
-const validateCodigoPostal = (cp) => {
-    if (!cp) return false;
-    const cpDigits = cp.replace(/\D/g, '');
-    return /^\d{7}$/.test(cpDigits);
-};
+import { validateCodigoPostal } from "../utils/validation";
 
 const RegisterFormUser = () => {
     const navigate = useNavigate();
