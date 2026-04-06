@@ -100,7 +100,19 @@ namespace RESTful_API.Controllers
                                      .Include(c => c.CodigoPostalCpNavigation)
                                      .Include(c => c.LoginIdloginNavigation)
                                      .Where(c => c.Idcliente == id)
-                                     .Select(c => new ClienteResponseDto { /* Mapping */ })
+                                     .Select(c => new ClienteResponseDto {
+                                         Idcliente = c.Idcliente,
+                                         NomeCliente = c.NomeCliente,
+                                         DataNascCliente = c.DataNascCliente,
+                                         NifCliente = c.Nifcliente,
+                                         RuaCliente = c.RuaCliente,
+                                         CodigoPostal = c.CodigoPostalCpNavigation != null ? c.CodigoPostalCpNavigation.Cp.ToString("0000000") : null,
+                                         Localidade = c.CodigoPostalCpNavigation != null ? c.CodigoPostalCpNavigation.Localidade : null,
+                                         Email = c.LoginIdloginNavigation != null ? c.LoginIdloginNavigation.Email : null,
+                                         ContactoC1 = c.ContactoC1,
+                                         ContactoC2 = c.ContactoC2,
+                                         EstadoValCc = c.EstadoValCc
+                                     })
                                      .FirstOrDefaultAsync();
 
             if (cliente == null) return NotFound();
