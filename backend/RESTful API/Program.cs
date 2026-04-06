@@ -16,8 +16,12 @@ using Swashbuckle.AspNetCore.Newtonsoft;
 var builder = WebApplication.CreateBuilder(args);
 
 // Configurar JWT
-var key = Encoding.ASCII.GetBytes(
-    builder.Configuration["JwtSettings:Secret"] ?? "chave-super-secreta");
+var jwtSecret = builder.Configuration["JwtSettings:Secret"];
+if (string.IsNullOrEmpty(jwtSecret) || jwtSecret == "YOUR_JWT_SECRET_KEY_HERE_MIN_32_CHARS" || jwtSecret.Length < 32)
+{
+    throw new InvalidOperationException("A valid JWT Secret must be configured in JwtSettings:Secret. The secret must be at least 32 characters long and not the default placeholder.");
+}
+var key = Encoding.ASCII.GetBytes(jwtSecret);
 
 // Connection string
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
